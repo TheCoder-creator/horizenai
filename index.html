@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://home.horizensearch.com/sdk.js" defer></script>
 <style>
   :root {
     --bg-deep:#08090d;--bg-primary:#0d0f15;--bg-secondary:#141720;--bg-tertiary:#1b1f2b;
@@ -232,6 +233,7 @@
       </select>
     </div>
     <div class="header-right">
+      <button class="hdr-btn" id="homeAccountBtn" type="button" title="Connect this app to HorizenHome"><i class="fas fa-house"></i> Connect Home</button>
       <button class="icon-btn" onclick="exportChat()" title="Export chat as Markdown" aria-label="Export"><i class="fas fa-file-arrow-down"></i></button>
       <button class="icon-btn" id="fullscreenBtn" onclick="toggleFullscreen()" aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
     </div>
@@ -733,6 +735,7 @@ async function sendMessage() {
   const chat = chats[activeChatId];
   const userMsg = { role: 'user', content: text };
   if (pendingImages.length) userMsg.images = [...pendingImages];
+  if (window.HorizenHome) window.HorizenHome.track('chat_sent', { hasImages: pendingImages.length > 0 });
   chat.messages.push(userMsg);
   input.value = ''; autoResize(input);
   pendingImages = []; renderImagePreviews();
